@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marwadi University - Excellence in Education</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1a3a52;
+            --secondary: #2c5aa0;
+            --accent: #f39c12;
+            --light-bg: #f8f9fa;
+            --text-dark: #2c3e50;
+            --border-color: #e0e0e0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #fff;
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--secondary);
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--primary);
+        }
+
+        /* Header/Navigation */
+        .navbar {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            padding: 0.8rem 0;
+        }
+
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: white !important;
+            transition: all 0.3s ease;
+        }
+
+        .navbar-brand:hover {
+            transform: scale(1.05);
+        }
+
+        .navbar-brand img {
+            height: 55px;
+            width: auto;
+            display: block;
+            filter: brightness(0) invert(1);
+        }
+
+        .logo-img {
+            width: 55px;
+            height: 55px;
+            background: linear-gradient(135deg, var(--accent), #e67e22);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: white;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(243, 156, 18, 0.4);
+            flex-shrink: 0;
+        }
+
+        .nav-link {
+            color: rgba(255, 255, 255, 0.9) !important;
+            font-weight: 500;
+            margin: 0 0.3rem;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-link:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background: var(--accent);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover:after {
+            width: 100%;
+        }
+
+        .nav-link:hover {
+            color: var(--accent) !important;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 100px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><path d="M0,300 Q300,250 600,300 T1200,300 L1200,600 L0,600 Z" fill="rgba(255,255,255,0.05)"/></svg>');
+            background-size: cover;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            font-family: 'Playfair Display', serif;
+        }
+
+        .hero-content p {
+            font-size: 1.3rem;
+            color: var(--accent);
+            margin-bottom: 2rem;
+        }
+
+        .btn-primary-custom {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 12px 35px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(243, 156, 18, 0.3);
+        }
+
+        .btn-primary-custom:hover {
+            background: #e67e22;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(243, 156, 18, 0.5);
+            color: white;
+        }
+
+        /* Section Styling */
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 900;
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+            font-family: 'Playfair Display', serif;
+            color: var(--primary);
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--secondary), var(--accent));
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        .section-subtitle {
+            color: #999;
+            font-size: 1.05rem;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        /* Vision & Mission Section */
+        .vision-mission-box {
+            background: white;
+            border-radius: 12px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            border-left: 5px solid var(--secondary);
+            transition: all 0.3s ease;
+        }
+
+        .vision-mission-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.12);
+        }
+
+        .vision-mission-box h3 {
+            color: var(--secondary);
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .vision-mission-box .icon {
+            font-size: 2.5rem;
+            color: var(--accent);
+            margin-bottom: 15px;
+        }
+
+        .vision-mission-box p {
+            color: #666;
+            font-size: 1.05rem;
+            line-height: 1.8;
+        }
+
+        /* Programs Section */
+        .program-card {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            border-top: 4px solid var(--secondary);
+            text-align: center;
+        }
+
+        .program-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+            border-top-color: var(--accent);
+        }
+
+        .program-card .icon {
+            font-size: 3rem;
+            color: var(--accent);
+            margin-bottom: 20px;
+        }
+
+        .program-card h4 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .program-card p {
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        /* Courses Section */
+        .course-item {
+            background: var(--light-bg);
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            border-left: 4px solid var(--secondary);
+            transition: all 0.3s ease;
+        }
+
+        .course-item:hover {
+            background: white;
+            transform: translateX(5px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .course-item h5 {
+            color: var(--primary);
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .course-item p {
+            color: #666;
+            font-size: 0.9rem;
+            margin: 0;
+        }
+
+        .course-badge {
+            display: inline-block;
+            background: var(--accent);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin-top: 10px;
+            font-weight: 600;
+        }
+
+        /* Gallery Section */
+        .gallery-img {
+            position: relative;
+            height: 250px;
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            border-radius: 12px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 80px;
+            color: white;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            margin-bottom: 20px;
+        }
+
+        .gallery-img:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(26, 58, 82, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .gallery-img:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .overlay-text {
+            color: white;
+            text-align: center;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .gallery-caption {
+            text-align: center;
+            color: var(--primary);
+            font-weight: 600;
+            margin-top: 10px;
+        }
+
+        /* Recruiters Section */
+        .recruiter-logo {
+            height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--light-bg);
+            border-radius: 8px;
+            font-size: 2rem;
+            color: var(--secondary);
+            transition: all 0.3s ease;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+            margin-bottom: 15px;
+        }
+
+        .recruiter-logo:hover {
+            background: white;
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .recruiter-name {
+            text-align: center;
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary);
+            color: white;
+            padding: 50px 0 20px;
+        }
+
+        .footer-section h5 {
+            color: var(--accent);
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .footer-section p,
+        .footer-section a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            margin-bottom: 12px;
+            transition: color 0.3s ease;
+            font-size: 0.95rem;
+        }
+
+        .footer-section a:hover {
+            color: var(--accent);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            margin-bottom: 0;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background: var(--accent);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.7);
+            margin-top: 30px;
+        }
+
+        /* Animations */
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: slideDown 0.6s ease forwards;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero-content p {
+                font-size: 1.05rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .navbar-brand {
+                font-size: 0.9rem;
+                gap: 8px;
+            }
+
+            .navbar-brand img {
+                height: 45px;
+            }
+
+            section {
+                padding: 60px 0;
+            }
+
+            .gallery-img {
+                height: 200px;
+                font-size: 60px;
+            }
+
+            .recruiter-logo {
+                height: 100px;
+                font-size: 1.8rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-content h1 {
+                font-size: 1.8rem;
+            }
+
+            .hero-content p {
+                font-size: 0.95rem;
+            }
+
+            .section-title {
+                font-size: 1.5rem;
+            }
+
+            .navbar-brand {
+                font-size: 0.75rem;
+                gap: 5px;
+            }
+
+            .navbar-brand img {
+                height: 40px;
+            }
+
+            section {
+                padding: 40px 0;
+            }
+
+            .vision-mission-box,
+            .program-card {
+                padding: 20px;
+            }
+
+            .gallery-img {
+                height: 150px;
+                font-size: 50px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#home" title="Marwadi University">
+                <div style="display: flex; align-items: center; justify-content: center; background: white; padding: 5px; border-radius: 8px; height: 55px; width: 55px; flex-shrink: 0;">
+                    <img src="https://www.marwadiuniversity.ac.in/wp-content/themes/marwadi-university/assets/img/logomain.svg" alt="Marwadi University Logo" style="height: 50px; width: auto; filter: none;">
+                </div>
+                <span style="font-size: 1rem;">MARWADI<br>UNIVERSITY</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#vision-mission">Vision & Mission</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#programs">Programs</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#courses">Courses</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#gallery">Gallery</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#recruiters">Recruiters</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section" id="home" style="background: linear-gradient(135deg, rgba(26, 58, 82, 0.85), rgba(44, 90, 160, 0.85)), url('https://www.marwadiuniversity.ac.in/wp-content/uploads/2025/06/gallery-slider-convocation.jpg') center/cover; background-attachment: fixed;">
+        <div class="container">
+            <div class="hero-content fade-in">
+                <h1>MARWADI UNIVERSITY</h1>
+                <p>Excellence in Education | Innovation in Learning | Global Standards</p>
+                <button class="btn btn-primary-custom" onclick="document.getElementById('vision-mission').scrollIntoView({behavior: 'smooth'})">
+                    Explore More <i class="fas fa-arrow-down ms-2"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Vision & Mission Section -->
+    <section class="bg-light" id="vision-mission">
+        <div class="container">
+            <h2 class="section-title">Vision & Mission</h2>
+            
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="vision-mission-box">
+                        <div class="icon"><i class="fas fa-eye"></i></div>
+                        <h3>Our Vision</h3>
+                        <p>To be a leading institution of global excellence that transforms lives through quality education, fostering innovation, integrity, and intellectual growth. We aspire to develop responsible citizens who contribute meaningfully to society and advance human knowledge across diverse fields of study.</p>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="vision-mission-box">
+                        <div class="icon"><i class="fas fa-bullseye"></i></div>
+                        <h3>Our Mission</h3>
+                        <p>To provide accessible, inclusive, and world-class education that empowers students with knowledge, critical thinking skills, and ethical values. We are committed to creating an environment where academic excellence, research, and practical learning converge to prepare graduates for global challenges and opportunities.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section with Images -->
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title">About Marwadi University</h2>
+            
+            <div class="row mb-5">
+                <div class="col-lg-6 mb-4">
+                    <img src="https://www.marwadiuniversity.ac.in/wp-content/uploads/2025/06/gallery-slider-convocation.jpg" alt="Marwadi University Campus" style="width: 100%; height: 350px; object-fit: cover; border-radius: 12px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);">
+                </div>
+                <div class="col-lg-6">
+                    <h3 style="color: var(--primary); font-weight: 700; margin-bottom: 20px; font-size: 2rem;">Leading Institution of Learning</h3>
+                    <p style="color: #666; line-height: 1.8; margin-bottom: 15px;">Marwadi University is one of the premier private universities in Gujarat, established with a vision to provide quality higher education. With state-of-the-art infrastructure, experienced faculty, and industry-aligned curricula, we prepare students for successful careers in the global marketplace.</p>
+                    <p style="color: #666; line-height: 1.8; margin-bottom: 15px;">Our campus spans over 80 acres with modern facilities including well-equipped laboratories, libraries, sports complexes, and residential halls. We foster a culture of innovation, research, and entrepreneurship that encourages students to think beyond boundaries.</p>
+                    <p style="color: #666; line-height: 1.8;">The university has strong industry partnerships and collaborations with international institutions, ensuring that our curriculum remains relevant and our students gain practical exposure to real-world challenges.</p>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-lg-6 mb-4">
+                    <h3 style="color: var(--primary); font-weight: 700; margin-bottom: 20px; font-size: 2rem;">Campus & Infrastructure</h3>
+                    <p style="color: #666; line-height: 1.8; margin-bottom: 15px;">Our modern campus is equipped with cutting-edge facilities designed to support academic excellence and student development. From advanced laboratories to collaborative learning spaces, every facility is designed with student success in mind.</p>
+                    <p style="color: #666; line-height: 1.8;">We believe in holistic development, offering numerous clubs, societies, and extracurricular activities that complement academic learning and nurture talent.</p>
+                </div>
+                <div class="col-lg-6">
+                    <img src="https://www.marwadiuniversity.ac.in/wp-content/uploads/2025/06/gallery-slider-mu-fest.jpg" alt="Marwadi University Campus Infrastructure" style="width: 100%; height: 350px; object-fit: cover; border-radius: 12px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Program Specific Outcomes -->
+    <section class="bg-light" id="programs">
+        <div class="container">
+            <h2 class="section-title">Program Specific Outcomes</h2>
+            <p class="section-subtitle">Our programs are designed to develop competencies that employers seek</p>
+            
+            <div class="row">
+                <div class="col-lg-4 col-md-6">
+                    <div class="program-card">
+                        <div class="icon"><i class="fas fa-graduation-cap"></i></div>
+                        <h4>Technical Proficiency</h4>
+                        <p>Students master domain-specific knowledge, tools, and technologies required for professional success in their field of study.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="program-card">
+                        <div class="icon"><i class="fas fa-lightbulb"></i></div>
+                        <h4>Critical Thinking</h4>
+                        <p>Development of analytical and problem-solving skills to tackle complex challenges in real-world scenarios.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="program-card">
+                        <div class="icon"><i class="fas fa-users"></i></div>
+                        <h4>Communication Skills</h4>
+                        <p>Enhancement of written and oral communication abilities essential for professional and academic success.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="program-card">
+                        <div class="icon"><i class="fas fa-handshake"></i></div>
+                        <h4>Teamwork & Leadership</h4>
+                        <p>Cultivation of collaborative abilities and leadership qualities to work effectively in diverse teams.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="program-card">
+                        <div class="icon"><i class="fas fa-rocket"></i></div>
+                        <h4>Innovation & Entrepreneurship</h4>
+                        <p>Encouragement of creative thinking and entrepreneurial mindset to generate innovative solutions.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="program-card">
+                        <div class="icon"><i class="fas fa-compass"></i></div>
+                        <h4>Ethics & Social Responsibility</h4>
+                        <p>Instillation of ethical values and commitment to social responsibility for sustainable development.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Courses Offered -->
+    <section id="courses">
+        <div class="container">
+            <h2 class="section-title">Courses Offered</h2>
+            
+            <div class="row">
+                <div class="col-lg-6">
+                    <h4 style="color: var(--primary); margin-bottom: 25px; font-weight: 700; font-size: 1.5rem;">
+                        <i class="fas fa-laptop-code" style="color: var(--accent); margin-right: 10px;"></i>Engineering & Technology
+                    </h4>
+                    <div class="course-item">
+                        <h5>B.Tech in Computer Science</h5>
+                        <p>4-Year | Full-Time | AICTE Approved</p>
+                        <span class="course-badge">Popular Course</span>
+                    </div>
+                    <div class="course-item">
+                        <h5>B.Tech in Information Technology</h5>
+                        <p>4-Year | Full-Time | AICTE Approved</p>
+                        <span class="course-badge">Popular Course</span>
+                    </div>
+                    <div class="course-item">
+                        <h5>B.Tech in Electronics & Communication</h5>
+                        <p>4-Year | Full-Time | AICTE Approved</p>
+                        <span class="course-badge">Specialized</span>
+                    </div>
+                    <div class="course-item">
+                        <h5>B.Tech in Civil Engineering</h5>
+                        <p>4-Year | Full-Time | AICTE Approved</p>
+                        <span class="course-badge">Specialized</span>
+                    </div>
+                    <div class="course-item">
+                        <h5>B.Tech in Mechanical Engineering</h5>
+                        <p>4-Year | Full-Time | AICTE Approved</p>
+                        <span class="course-badge">Specialized</span>
+                    </div>
+                </div>
+
+                <div class="col-lg-6">
+                    <h4 style="color: var(--primary); margin-bottom: 25px; font-weight: 700; font-size: 1.5rem;">
+                        <i class="fas fa-book" style="color: var(--accent); margin-right: 10px;"></i>Management & Commerce
+                    </h4>
+                    <div class="course-item">
+                        <h5>Bachelor of Business Administration (BBA)</h5>
+                        <p>3-Year | Full-Time | UGC Approved</p>
+                        <span class="course-badge">Popular Course</span>
+                    </div>
+                    <div class="course-item">
+                        <h5>Bachelor of Commerce (B.Com)</h5>
+                        <p>3-Year | Full-Time | AICTE Approved</p>
+                        <span class="course-badge">Established</span>
+                    </div>
+                    <div class="course-item">
+                        <h5>Master of Business Administration (MBA)</h5>
+                        <p>2-Year | Full-Time | AICTE Approved</p>
+                        <span class="course-badge">Advanced</span>
+                    </div>
+                    <div class="course-item">
+                        <h5>Master of Technology (M.Tech)</h5>
+                        <p>2-Year | Full-Time | AICTE Approved</p>
+                        <span class="course-badge">Advanced</span>
+                    </div>
+                    <div class="course-item">
+                        <h5>M.Sc in Data Science</h5>
+                        <p>2-Year | Full-Time | UGC Approved</p>
+                        <span class="course-badge">Trending</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="bg-light" id="gallery">
+        <div class="container">
+            <h2 class="section-title">Campus Life & Events</h2>
+            <p class="section-subtitle">Experience the vibrant campus culture and memorable events at Marwadi University</p>
+            
+            <div class="row">
+                <div class="col-lg-4 col-md-6">
+                    <img src="https://www.marwadiuniversity.ac.in/wp-content/uploads/2025/06/gallery-slider-convocation.jpg" alt="Annual Convocation" style="width: 100%; height: 250px; object-fit: cover; border-radius: 12px; box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1); margin-bottom: 20px;">
+                    <div class="gallery-caption">Annual Convocation</div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <img src="https://www.marwadiuniversity.ac.in/wp-content/uploads/2025/06/sports-gallery-web.jpg" alt="Sports Meet 2024" style="width: 100%; height: 250px; object-fit: cover; border-radius: 12px; box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1); margin-bottom: 20px;">
+                    <div class="gallery-caption">Inter-College Sports</div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <img src="https://www.marwadiuniversity.ac.in/wp-content/uploads/2025/06/gallery-slider-mu-fest.jpg" alt="Cultural Festival" style="width: 100%; height: 250px; object-fit: cover; border-radius: 12px; box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1); margin-bottom: 20px;">
+                    <div class="gallery-caption">MU Fest - Cultural Fest</div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <img src="https://www.marwadiuniversity.ac.in/wp-content/uploads/2025/06/gallery-slider-womens-week.jpg" alt="Women's Week" style="width: 100%; height: 250px; object-fit: cover; border-radius: 12px; box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1); margin-bottom: 20px;">
+                    <div class="gallery-caption">Women's Week</div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <img src="https://www.marwadiuniversity.ac.in/wp-content/uploads/2025/06/gallery-slider-holi.jpg" alt="Holi Celebrations" style="width: 100%; height: 250px; object-fit: cover; border-radius: 12px; box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1); margin-bottom: 20px;">
+                    <div class="gallery-caption">Holi Celebrations</div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <img src="https://www.marwadiuniversity.ac.in/wp-content/uploads/2025/06/gallery-slider-garbotsav.jpg" alt="Garba Festival" style="width: 100%; height: 250px; object-fit: cover; border-radius: 12px; box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1); margin-bottom: 20px;">
+                    <div class="gallery-caption">Garba Festival</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Top Recruiters -->
+    <section id="recruiters">
+        <div class="container">
+            <h2 class="section-title">Our Top Recruiters</h2>
+            <p class="section-subtitle">Our graduates are recruited by leading companies across industries</p>
+            
+            <div class="row">
+                <div class="col-lg-3 col-md-6 col-sm-6">
+                    <div class="recruiter-logo">💻</div>
+                    <div class="recruiter-name">TCS (Tata Consultancy Services)</div>
+                </div>
+
+                <div class="col-lg-3 col-md-6 col-sm-6">
+                    <div class="recruiter-logo">☁️</div>
+                    <div class="recruiter-name">Infosys</div>
+                </div>
+
+                <div class="col-lg-3 col-md-6 col-sm-6">
+                    <div class="recruiter-logo">🔷</div>
+                    <div class="recruiter-name">Wipro</div>
+                </div>
+
+                <div class="col-lg-3 col-md-6 col-sm-6">
+                    <div class="recruiter-logo">🟦</div>
+                    <div class="recruiter-name">HCL Technologies</div>
+                </div>
+
+                <div class="col-lg-3 col-md-6 col-sm-6">
+                    <div class="recruiter-logo">🟦</div>
+                    <div class="recruiter-name">IBM India</div>
+                </div>
+
+                <div class="col-lg-3 col-md-6 col-sm-6">
+                    <div class="recruiter-logo">🔵</div>
+                    <div class="recruiter-name">Accenture</div>
+                </div>
+
+                <div class="col-lg-3 col-md-6 col-sm-6">
+                    <div class="recruiter-logo">🟥</div>
+                    <div class="recruiter-name">Amazon India</div>
+                </div>
+
+                <div class="col-lg-3 col-md-6 col-sm-6">
+                    <div class="recruiter-logo">🟪</div>
+                    <div class="recruiter-name">Microsoft</div>
+                </div>
+
+                <div class="col-lg-3 col-md-6 col-sm-6">
+                    <div class="recruiter-logo">🔴</div>
+                    <div class="recruiter-name">Goldman Sachs</div>
+                </div>
+
+                <div class="col-lg-3 col-md-6 col-sm-6">
+                    <div class="recruiter-logo">🟨</div>
+                    <div class="recruiter-name">ICICI Bank</div>
+                </div>
+
+                <div class="col-lg-3 col-md-6 col-sm-6">
+                    <div class="recruiter-logo">🟩</div>
+                    <div class="recruiter-name">Hindustan Unilever</div>
+                </div>
+
+                <div class="col-lg-3 col-md-6 col-sm-6">
+                    <div class="recruiter-logo">⭕</div>
+                    <div class="recruiter-name">Deloitte</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="bg-light" id="contact">
+        <div class="container">
+            <h2 class="section-title">Get In Touch</h2>
+            
+            <div class="row">
+                <div class="col-lg-6">
+                    <div style="background: white; padding: 40px; border-radius: 12px; box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);">
+                        <h4 style="color: var(--primary); margin-bottom: 30px; font-weight: 700;">Contact Information</h4>
+                        
+                        <div style="margin-bottom: 25px; display: flex; gap: 20px;">
+                            <div style="font-size: 1.5rem; color: var(--accent);">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div>
+                                <h6 style="color: var(--primary); margin-bottom: 5px;">Address</h6>
+                                <p style="color: #666; margin: 0;">Marwadi University Campus<br>Gujarat, India</p>
+                            </div>
+                        </div>
+
+                        <div style="margin-bottom: 25px; display: flex; gap: 20px;">
+                            <div style="font-size: 1.5rem; color: var(--accent);">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div>
+                                <h6 style="color: var(--primary); margin-bottom: 5px;">Phone</h6>
+                                <p style="color: #666; margin: 0;">+91-XXXX-XXXXXX</p>
+                            </div>
+                        </div>
+
+                        <div style="display: flex; gap: 20px;">
+                            <div style="font-size: 1.5rem; color: var(--accent);">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div>
+                                <h6 style="color: var(--primary); margin-bottom: 5px;">Email</h6>
+                                <p style="color: #666; margin: 0;">info@marwadiuniversity.edu.in</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-6">
+                    <form style="background: white; padding: 40px; border-radius: 12px; box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);">
+                        <h4 style="color: var(--primary); margin-bottom: 30px; font-weight: 700;">Send us a Message</h4>
+                        
+                        <div class="mb-3">
+                            <input type="text" class="form-control" placeholder="Your Name" required>
+                        </div>
+                        <div class="mb-3">
+                            <input type="email" class="form-control" placeholder="Your Email" required>
+                        </div>
+                        <div class="mb-3">
+                            <input type="text" class="form-control" placeholder="Subject" required>
+                        </div>
+                        <div class="mb-3">
+                            <textarea class="form-control" rows="5" placeholder="Your Message" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary-custom w-100">
+                            <i class="fas fa-paper-plane me-2"></i>Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-3 col-md-6 footer-section">
+                    <h5>About</h5>
+                    <p>Marwadi University is committed to providing world-class education and fostering innovation in every discipline.</p>
+                    <div class="social-links">
+                        <a href="#" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" title="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6 footer-section">
+                    <h5>Quick Links</h5>
+                    <a href="#home">Home</a>
+                    <a href="#vision-mission">Vision & Mission</a>
+                    <a href="#programs">Programs</a>
+                    <a href="#courses">Courses</a>
+                    <a href="#gallery">Gallery</a>
+                    <a href="#recruiters">Recruiters</a>
+                </div>
+
+                <div class="col-lg-3 col-md-6 footer-section">
+                    <h5>Academics</h5>
+                    <a href="#">Engineering</a>
+                    <a href="#">Management</a>
+                    <a href="#">Commerce</a>
+                    <a href="#">Research</a>
+                    <a href="#">Admissions</a>
+                </div>
+
+                <div class="col-lg-3 col-md-6 footer-section">
+                    <h5>Resources</h5>
+                    <a href="#">Student Portal</a>
+                    <a href="#">Faculty</a>
+                    <a href="#">Library</a>
+                    <a href="#">Downloads</a>
+                    <a href="#">FAQ</a>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2024 Marwadi University. All Rights Reserved. | <a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add fade-in animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'slideDown 0.6s ease forwards';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.program-card, .course-item, .recruiter-logo').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Form submission
+        document.querySelector('form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for your message! We will contact you soon.');
+            this.reset();
+        });
+    </script>
+</body>
+</html>
